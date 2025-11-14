@@ -1,4 +1,4 @@
-// import mongoose from 'mongoose'
+import mongoose from 'mongoose'
 
 declare global {
   var mongoose: {
@@ -6,3 +6,5 @@ declare global {
     promise: Promise<typeof mongoose> | null
   }
 }
+
+export {}

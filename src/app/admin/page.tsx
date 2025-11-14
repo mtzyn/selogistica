@@ -81,7 +81,7 @@ export default function AdminLoginPage() {
 
         // Redirigir después de 2 segundos
         setTimeout(() => {
-          router.push('/admin/boletin')
+          router.push('/admin/dashboard')
         }, 2000)
       } else {
         showErrorPopup(

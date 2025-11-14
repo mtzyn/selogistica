@@ -1,36 +1,6 @@
 import { NextResponse } from 'next/server'
-import mongoose from 'mongoose'
-
-const MONGODB_URI = process.env.MONGODB_URI!
-
-if (!MONGODB_URI) {
-  throw new Error('Please define the MONGODB_URI environment variable')
-}
-
-async function dbConnect() {
-  try {
-    await mongoose.connect(MONGODB_URI)
-  } catch (error) {
-    console.error('MongoDB connection error:', error)
-    throw error
-  }
-}
-
-const ClienteSchema = new mongoose.Schema({
-  nombre: { type: String, required: true },
-  email: { type: String, required: true, unique: true },
-  activo: { type: Boolean, default: true },
-  fechaRegistro: { type: Date, default: Date.now },
-  segmento: {
-    type: String,
-    enum: ['empresarial', 'regular', 'cliente_nuevo'],
-    default: 'cliente_nuevo'
-  }
-}, {
-  timestamps: true
-})
-
-const Cliente = mongoose.models.Cliente || mongoose.model('Cliente', ClienteSchema)
+import { dbConnect } from '@/lib/mongodb'
+import Cliente from '@/lib/models/Cliente'
 
 export async function GET() {
   try {

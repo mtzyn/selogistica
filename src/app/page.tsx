@@ -4,7 +4,7 @@ import React, { useEffect, useRef } from 'react'
 import { motion, cubicBezier, useScroll, useTransform } from 'framer-motion'
 import type { Variants, MotionValue } from 'framer-motion'
 import Navbar from './navbar'
-import RegistroCasillero from './registro-casillero'
+import CookieBanner from '@/components/CookieBanner'
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 24 },
@@ -458,6 +458,27 @@ export default function Page() {
                 </motion.span>
               ))}
             </motion.p>
+
+            {/* Botones CTA */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.8, ease: cubicBezier(0.2, 0.8, 0.2, 1) }}
+              className="mt-8 flex flex-col sm:flex-row gap-4 items-center justify-center"
+            >
+              <a
+                href="/register"
+                className="px-8 py-4 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-bold rounded-full transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 text-lg"
+              >
+                Crear Casillero
+              </a>
+              <a
+                href="/login"
+                className="px-8 py-4 bg-white/10 backdrop-blur-md hover:bg-white/20 text-white font-bold rounded-full border-2 border-white/30 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 text-lg"
+              >
+                Iniciar Sesión
+              </a>
+            </motion.div>
           </motion.div>
 
         </div>
@@ -519,8 +540,6 @@ export default function Page() {
         </div>
       </section>
 
-      {/* REGISTRO DE CASILLERO */}
-      <RegistroCasillero />
 
       {/* ¿POR QUÉ ELEGIR? */}
       <section id="tarifas" className="relative overflow-hidden bg-gradient-to-b from-white to-slate-50 py-20">
@@ -625,11 +644,9 @@ export default function Page() {
             <motion.div variants={fadeUp} className="relative rounded-2xl bg-white p-6 ring-1 ring-slate-200 shadow-sm">
               <div className="space-y-4">
                 <a
-                  href="https://wa.me/50661246667?text=Hola%2C%20me%20gustar%C3%ADa%20crear%20un%20casillero."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Abrir WhatsApp: crear casillero"
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-3 font-medium text-white hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+                  href="/register"
+                  aria-label="Ir a crear casillero"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-3 font-medium text-white hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
                 >
                   <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                     <path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Z" />
@@ -687,6 +704,9 @@ export default function Page() {
           </div>
         </div>
       </footer>
+
+      {/* Cookie Banner */}
+      <CookieBanner />
     </div>
   )
 }

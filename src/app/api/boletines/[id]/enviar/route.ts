@@ -2,21 +2,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import mongoose from 'mongoose'
 import nodemailer from 'nodemailer'
 import crypto from 'crypto'
-
-const MONGODB_URI = process.env.MONGODB_URI!
-
-if (!MONGODB_URI) {
-  throw new Error('Please define the MONGODB_URI environment variable')
-}
-
-async function dbConnect() {
-  try {
-    await mongoose.connect(MONGODB_URI)
-  } catch (error) {
-    console.error('MongoDB connection error:', error)
-    throw error
-  }
-}
+import { dbConnect } from '@/lib/mongodb'
+import Cliente from '@/lib/models/Cliente'
 
 const BoletinSchema = new mongoose.Schema({
   asunto: { type: String, required: true },
@@ -50,22 +37,7 @@ const BoletinSchema = new mongoose.Schema({
   timestamps: true
 })
 
-const ClienteSchema = new mongoose.Schema({
-  nombre: { type: String, required: true },
-  email: { type: String, required: true, unique: true },
-  activo: { type: Boolean, default: true },
-  fechaRegistro: { type: Date, default: Date.now },
-  segmento: {
-    type: String,
-    enum: ['empresarial', 'regular', 'cliente_nuevo'],
-    default: 'cliente_nuevo'
-  }
-}, {
-  timestamps: true
-})
-
 const Boletin = mongoose.models.Boletin || mongoose.model('Boletin', BoletinSchema)
-const Cliente = mongoose.models.Cliente || mongoose.model('Cliente', ClienteSchema)
 
 // Configuración del transporter de nodemailer
 const transporter = nodemailer.createTransport({

@@ -10,7 +10,7 @@ import type { Variants } from 'framer-motion'
 const navLinks = [
   { href: '#proceso', label: 'Proceso' },
   { href: '#por qué elegir', label: '¿Por qué elegir?' },
-  { href: '#empezar', label: 'Empezar' },
+  { href: '/register', label: 'Empezar' },
 ]
 
 export default function Navbar() {
@@ -102,13 +102,11 @@ export default function Navbar() {
               </motion.div>
             ))}
             <a
-              href="https://wa.me/50661246667?text=Hola%2C%20me%20gustar%C3%ADa%20crear%20un%20casillero."
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Abrir WhatsApp: crear casillero"
+              href="/login"
+              aria-label="Ir a iniciar sesión"
               className="hidden lg:inline-flex rounded-lg bg-white px-5 py-2.5 text-slate-900 ring-1 ring-slate-300 hover:bg-slate-50 transition-colors shadow-sm"
             >
-              Crear casillero
+              Iniciar sesión
             </a>
           </div>
 
@@ -178,14 +176,12 @@ export default function Navbar() {
                 </Link>
               ))}
               <a
-                href="https://wa.me/50661246667?text=Hola%2C%20me%20gustar%C3%ADa%20crear%20un%20casillero."
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Abrir WhatsApp: crear casillero"
+                href="/login"
+                aria-label="Ir a iniciar sesión"
                 className="mt-3 rounded-xl bg-white px-4 py-3 text-center text-slate-900 ring-1 ring-slate-300 hover:bg-slate-50 active:scale-[0.98] transition-all duration-150 shadow-sm"
                 onClick={() => setOpen(false)}
               >
-                Crear casillero
+                Iniciar sesión
               </a>
             </nav>
           </div>

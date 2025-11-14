@@ -68,7 +68,7 @@ const fadeUp = {
 
 export default function AdminBoletinPage() {
   const router = useRouter()
-  const [activeSection, setActiveSection] = useState<'correos' | 'boletines' | 'metricas'>('correos')
+  const [activeSection, setActiveSection] = useState<'boletines' | 'metricas'>('boletines')
   const [clientes, setClientes] = useState<Cliente[]>([])
   const [boletines, setBoletines] = useState<Boletin[]>([])
 
@@ -1688,33 +1688,29 @@ export default function AdminBoletinPage() {
                   Gestiona comunicaciones, envía boletines y analiza métricas de tus campañas
                 </p>
               </div>
-              <button
-                onClick={() => {
-                  localStorage.removeItem('admin_authenticated')
-                  localStorage.removeItem('admin_session')
-                  document.cookie = 'admin_authenticated=; path=/; expires=Thu, 01 Jan 1970 00:00:01 GMT'
-                  router.push('/admin')
-                }}
-                className="bg-red-500/20 hover:bg-red-500/30 text-white px-4 py-2 rounded-xl transition-all duration-200 text-sm font-medium backdrop-blur-sm border border-red-500/30"
-              >
-                Cerrar Sesión
-              </button>
+              <div className="flex items-center gap-3">
+                <button
+                  onClick={() => router.push('/admin/dashboard')}
+                  className="bg-white/20 hover:bg-white/30 text-white px-4 py-2 rounded-xl transition-all duration-200 text-sm font-medium backdrop-blur-sm border border-white/30"
+                >
+                  Volver al Dashboard
+                </button>
+                <button
+                  onClick={() => {
+                    localStorage.removeItem('admin_authenticated')
+                    localStorage.removeItem('admin_session')
+                    document.cookie = 'admin_authenticated=; path=/; expires=Thu, 01 Jan 1970 00:00:01 GMT'
+                    router.push('/admin')
+                  }}
+                  className="bg-red-500/20 hover:bg-red-500/30 text-white px-4 py-2 rounded-xl transition-all duration-200 text-sm font-medium backdrop-blur-sm border border-red-500/30"
+                >
+                  Cerrar Sesión
+                </button>
+              </div>
             </div>
 
             {/* Navegación por pestañas */}
             <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-2 bg-white/10 backdrop-blur-sm p-2 rounded-xl">
-              <button
-                onClick={() => setActiveSection('correos')}
-                className={`flex-1 py-3 sm:py-4 px-3 sm:px-6 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-300 flex items-center justify-center gap-2 sm:gap-3 ${
-                  activeSection === 'correos'
-                    ? 'bg-white text-blue-600 shadow-lg transform scale-105'
-                    : 'text-white/80 hover:text-white hover:bg-white/10'
-                }`}
-              >
-                <FaEnvelope className="w-4 h-4 sm:w-5 sm:h-5" />
-                <span className="hidden sm:inline">Gestión de Correos</span>
-                <span className="sm:hidden">Correos</span>
-              </button>
               <button
                 onClick={() => setActiveSection('boletines')}
                 className={`flex-1 py-3 sm:py-4 px-3 sm:px-6 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-300 flex items-center justify-center gap-2 sm:gap-3 ${
@@ -1749,7 +1745,6 @@ export default function AdminBoletinPage() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.3 }}
           >
-            {activeSection === 'correos' && renderCorreosSection()}
             {activeSection === 'boletines' && renderBoletinesSection()}
             {activeSection === 'metricas' && renderMetricasSection()}
           </motion.div>
